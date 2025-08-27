@@ -4,3 +4,17 @@
   margin: 0;
   box-sizing: border-box;
 }
+
+body {
+  background-color: hsl(202, 86%, 94%);
+  min-height: 100vh;
+}
+
+@media (min-width: 48em) {
+  body {
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}

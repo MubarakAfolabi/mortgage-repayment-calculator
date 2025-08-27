@@ -25,10 +25,12 @@ export default function MortageForm() {
       noValidate
       onSubmit={handleSubmit}
     >
-      <header className={styles.mortageCalculator__header}>
-        <h1 className={styles.mortageCalculator__title}>Mortage Calculator</h1>
+      <header className={styles["mortageCalculator__header"]}>
+        <h1 className={styles["mortageCalculator__title"]}>
+          Mortage Calculator
+        </h1>
         <button
-          className={styles.mortageCalculator__clear}
+          className={styles["mortageCalculator__clear"]}
           type="button"
           aria-label="clear all buttons"
         >
@@ -36,41 +38,41 @@ export default function MortageForm() {
         </button>
       </header>
 
-      <div className={styles.mortageCalculator__field}>
+      <div className={styles["mortageCalculator__field"]}>
         <label htmlFor="amount">Mortage Amount</label>
 
-        <div className={styles.mortageCalculator__inputContainer}>
+        <div className={styles["mortageCalculator__inputContainer"]}>
           <p>£</p>
           <input name="amount" id="amount" type="number" />
         </div>
       </div>
 
-      <div className={styles.mortageCalculator__field}>
+      <div className={styles["mortageCalculator__field"]}>
         <label htmlFor="term">Mortage Term</label>
 
-        <div className={styles.mortageCalculator__inputContainer}>
+        <div className={styles["mortageCalculator__inputContainer"]}>
           <input name="term" id="term" type="number" />
           <p>years</p>
         </div>
       </div>
 
-      <div className={styles.mortageCalculator__field}>
+      <div className={styles["mortageCalculator__field"]}>
         <label htmlFor="rate">Interest Rate</label>
 
-        <div className={styles.mortageCalculator__inputContainer}>
+        <div className={styles["mortageCalculator__inputContainer"]}>
           <input name="rate" id="rate" type="number" />
           <p>%</p>
         </div>
       </div>
 
-      <fieldset className={styles.mortageCalculator__fieldset}>
-        <legend className={styles.mortageCalculator__legend}>
+      <fieldset className={styles["mortageCalculator__fieldset"]}>
+        <legend className={styles["mortageCalculator__legend"]}>
           Mortage Type
         </legend>
         <label
-          className={`${styles.mortageCalculator__radioLabel} ${
+          className={`${styles["mortageCalculator__radioLabel"]} ${
             mortage.mortageType === "repayment"
-              ? styles.mortageCalculator__radioLabelSelected
+              ? styles["mortageCalculator__radioLabelSelected"]
               : ""
           }`}
         >
@@ -85,9 +87,9 @@ export default function MortageForm() {
         </label>
 
         <label
-          className={`${styles.mortageCalculator__radioLabel} ${
+          className={`${styles["mortageCalculator__radioLabel"]} ${
             mortage.mortageType === "interest"
-              ? styles.mortageCalculator__radioLabelSelected
+              ? styles["mortageCalculator__radioLabelSelected"]
               : ""
           } `}
         >
@@ -102,7 +104,7 @@ export default function MortageForm() {
         </label>
       </fieldset>
 
-      <button className={styles.mortageCalculator__submit}>
+      <button className={styles["mortageCalculator__submit"]}>
         <img src={calcImg} alt="calculator icon" />
         Calculate Repayments
       </button>

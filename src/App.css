@@ -1,0 +1,14 @@
+main {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 48em) {
+  main {
+    background-color: white;
+    flex-direction: row;
+    border-radius: 1rem;
+    overflow: hidden;
+    max-width: 70rem;
+  }
+}
