@@ -1,0 +1,110 @@
+.mortageCalculator {
+  color: hsl(200, 24%, 40%);
+  padding: 2rem 1rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.mortageCalculator__title {
+  color: hsl(202, 55%, 16%);
+}
+
+.mortageCalculator__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mortageCalculator__clear {
+  font-size: 1rem;
+  color: hsl(200, 24%, 40%);
+  text-decoration: underline;
+  width: fit-content;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.mortageCalculator__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mortageCalculator__fieldset {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mortageCalculator__legend {
+  margin-bottom: 0.5rem;
+}
+
+.mortageCalculator__inputContainer {
+  display: flex;
+  border: solid;
+  border-width: 1px;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.mortageCalculator__inputContainer p {
+  font-size: 1.2rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  background-color: hsl(202, 86%, 94%);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.mortageCalculator__inputContainer input {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  border: none;
+}
+
+.mortageCalculator__radioLabel {
+  color: hsl(202, 55%, 16%);
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: solid;
+  border-width: 1px;
+  border-color: hsl(200, 24%, 40%);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.mortageCalculator__radioLabelSelected {
+  background-color: hsla(61, 70%, 52%, 0.2);
+  border-color: hsl(61, 70%, 52%);
+}
+.mortageCalculator__radioLabel input[type="radio"] {
+  accent-color: hsl(61, 70%, 52%);
+  height: 20px;
+  width: 20px;
+}
+
+.mortageCalculator__submit {
+  background-color: hsl(61, 70%, 52%);
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 1rem;
+  border-radius: 2rem;
+  border: none;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
