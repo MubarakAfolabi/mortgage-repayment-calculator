@@ -1,21 +1,18 @@
 import styles from "./MortageForm.module.css";
 import calcImg from "../../assets/icon-calculator.svg";
-import { useState } from "react";
 
-export default function MortageForm() {
-  const [mortage, setMortage] = useState({
-    amount: "",
-    term: "",
-    interestRate: "",
-    mortageType: "",
-  });
-
+export default function MortageForm({ mortage, setMortage }) {
   const handleSubmit = (e) => {
     e.preventDefault();
   };
 
   const onSelectMortageType = (e) => {
     setMortage((prev) => ({ ...prev, mortageType: e.target.value }));
+    console.log(mortage);
+  };
+
+  const onHandleInputChange = (e) => {
+    setMortage((prev) => ({ ...prev, [e.target.id]: e.target.value }));
     console.log(mortage);
   };
 
@@ -43,7 +40,13 @@ export default function MortageForm() {
 
         <div className={styles["mortageCalculator__inputContainer"]}>
           <p>£</p>
-          <input name="amount" id="amount" type="number" />
+          <input
+            name="amount"
+            id="amount"
+            type="number"
+            value={mortage.amount}
+            onChange={(e) => onHandleInputChange(e)}
+          />
         </div>
       </div>
 
@@ -51,7 +54,15 @@ export default function MortageForm() {
         <label htmlFor="term">Mortage Term</label>
 
         <div className={styles["mortageCalculator__inputContainer"]}>
-          <input name="term" id="term" type="number" />
+          <input
+            name="term"
+            id="term"
+            type="number"
+            value={mortage.term}
+            onChange={(e) => {
+              onHandleInputChange(e);
+            }}
+          />
           <p>years</p>
         </div>
       </div>
@@ -60,7 +71,15 @@ export default function MortageForm() {
         <label htmlFor="rate">Interest Rate</label>
 
         <div className={styles["mortageCalculator__inputContainer"]}>
-          <input name="rate" id="rate" type="number" />
+          <input
+            name="nterestRate"
+            id="interestRate"
+            type="number"
+            value={mortage.interestRate}
+            onChange={(e) => {
+              onHandleInputChange(e);
+            }}
+          />
           <p>%</p>
         </div>
       </div>
