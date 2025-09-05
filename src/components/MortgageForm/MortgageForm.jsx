@@ -1,8 +1,8 @@
-import styles from "./MortageForm.module.css";
+import styles from "./MortgageForm.module.css";
 import { useState } from "react";
 import calcImg from "../../assets/icon-calculator.svg";
 
-export default function MortageForm({ mortage, setMortage, setResult }) {
+export default function MortgageForm({ mortgage, setMortgage, setResult }) {
   const [errors, setErrors] = useState({});
 
   const handleKeyDown = (e, func) => {
@@ -13,22 +13,22 @@ export default function MortageForm({ mortage, setMortage, setResult }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const newErrors = handleValidity(mortage);
+    const newErrors = handleValidity(mortgage);
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
-      if (mortage.mortageType === "repayment") {
+      if (mortgage.mortgageType === "repayment") {
         const repayments = calculateRepayments(
-          mortage.amount,
-          mortage.interestRate,
-          mortage.term
+          mortgage.amount,
+          mortgage.interestRate,
+          mortgage.term
         );
         setResult(repayments);
       } else {
         const repayments = calculateInterestOnly(
-          mortage.amount,
-          mortage.interestRate,
-          mortage.term
+          mortgage.amount,
+          mortgage.interestRate,
+          mortgage.term
         );
         setResult(repayments);
       }
@@ -38,10 +38,10 @@ export default function MortageForm({ mortage, setMortage, setResult }) {
   const onHandleInputChange = (e) => {
     const { id, value } = e.target;
 
-    setMortage((prev) => ({ ...prev, [id]: value }));
+    setMortgage((prev) => ({ ...prev, [id]: value }));
 
     setErrors(() => {
-      const newValues = { ...mortage, [id]: value };
+      const newValues = { ...mortgage, [id]: value };
       return handleValidity(newValues);
     });
   };
@@ -62,19 +62,19 @@ export default function MortageForm({ mortage, setMortage, setResult }) {
       errors.interestRate = errorQuote;
     }
 
-    if (!values.mortageType) {
-      errors.mortageType = errorQuote;
+    if (!values.mortgageType) {
+      errors.mortgageType = errorQuote;
     }
 
     return errors;
   };
 
   const clearInputs = () => {
-    setMortage({
+    setMortgage({
       amount: "",
       term: "",
       interestRate: "",
-      mortageType: "",
+      mortgageType: "",
     });
     setErrors({});
     setResult(null);
@@ -104,20 +104,18 @@ export default function MortageForm({ mortage, setMortage, setResult }) {
     return { monthlyRepayments, totalRepayable };
   };
 
-  // console.log(calculateRepayments(300000, 5.25, 25));
-
   return (
     <form
-      className={styles.mortageCalculator}
+      className={styles.mortgageCalculator}
       noValidate
       onSubmit={handleSubmit}
     >
-      <header className={styles["mortageCalculator__header"]}>
-        <h1 className={styles["mortageCalculator__title"]}>
-          Mortage Calculator
+      <header className={styles["mortgageCalculator__header"]}>
+        <h1 className={styles["mortgageCalculator__title"]}>
+          Mortgage Calculator
         </h1>
         <div
-          className={styles["mortageCalculator__clear"]}
+          className={styles["mortgageCalculator__clear"]}
           role="button"
           tabIndex={0}
           aria-label="clear all inputs"
@@ -128,17 +126,17 @@ export default function MortageForm({ mortage, setMortage, setResult }) {
         </div>
       </header>
 
-      <div className={styles["mortageCalculator__gridContainer"]}>
+      <div className={styles["mortgageCalculator__gridContainer"]}>
         <div
-          className={`${styles["mortageCalculator__field"]} ${styles["mortageCalculator__gridItem--1"]}`}
+          className={`${styles["mortgageCalculator__field"]} ${styles["mortgageCalculator__gridItem--1"]}`}
         >
-          <label htmlFor="amount">Mortage Amount</label>
+          <label htmlFor="amount">Mortgage Amount</label>
 
           <div
-            className={`${styles["mortageCalculator__inputContainer"]} ${
+            className={`${styles["mortgageCalculator__inputContainer"]} ${
               errors.amount
-                ? styles["mortageCalculator__inputContainer--error"]
-                : styles["mortageCalculator__inputContainer--focus"]
+                ? styles["mortgageCalculator__inputContainer--error"]
+                : styles["mortgageCalculator__inputContainer--focus"]
             }`}
           >
             <p>£</p>
@@ -146,109 +144,120 @@ export default function MortageForm({ mortage, setMortage, setResult }) {
               name="amount"
               id="amount"
               type="number"
-              value={mortage.amount.toLocaleString()}
+              min
+              value={mortgage.amount.toLocaleString()}
               onChange={(e) => onHandleInputChange(e)}
             />
           </div>
-          <p className={styles["mortageCalculator__errorText"]}>
-            {errors.amount}
-          </p>
+          {errors.amount && (
+            <p className={styles["mortgageCalculator__errorText"]}>
+              {errors.amount}
+            </p>
+          )}
         </div>
 
-        <div className={styles["mortageCalculator__field"]}>
-          <label htmlFor="term">Mortage Term</label>
+        <div className={styles["mortgageCalculator__field"]}>
+          <label htmlFor="term">Mortgage Term</label>
 
           <div
-            className={`${styles["mortageCalculator__inputContainer"]} ${
+            className={`${styles["mortgageCalculator__inputContainer"]} ${
               errors.term
-                ? styles["mortageCalculator__inputContainer--error"]
-                : styles["mortageCalculator__inputContainer--focus"]
+                ? styles["mortgageCalculator__inputContainer--error"]
+                : styles["mortgageCalculator__inputContainer--focus"]
             }`}
           >
             <input
               name="term"
               id="term"
               type="number"
-              value={mortage.term}
+              value={mortgage.term}
               onChange={(e) => onHandleInputChange(e)}
             />
             <p>years</p>
           </div>
-          <p className={styles["mortageCalculator__errorText"]}>
-            {errors.term}
-          </p>
+          {errors.term && (
+            <p className={styles["mortgageCalculator__errorText"]}>
+              {errors.term}
+            </p>
+          )}
         </div>
 
-        <div className={styles["mortageCalculator__field"]}>
+        <div className={styles["mortgageCalculator__field"]}>
           <label htmlFor="rate">Interest Rate</label>
 
           <div
-            className={`${styles["mortageCalculator__inputContainer"]} ${
+            className={`${styles["mortgageCalculator__inputContainer"]} ${
               errors.interestRate
-                ? styles["mortageCalculator__inputContainer--error"]
-                : styles["mortageCalculator__inputContainer--focus"]
+                ? styles["mortgageCalculator__inputContainer--error"]
+                : styles["mortgageCalculator__inputContainer--focus"]
             }`}
           >
             <input
               name="nterestRate"
               id="interestRate"
               type="number"
-              value={mortage.interestRate}
+              min={0.1}
+              max={15}
+              value={mortgage.interestRate}
               onChange={(e) => onHandleInputChange(e)}
             />
             <p>%</p>
           </div>
-          <p className={styles["mortageCalculator__errorText"]}>
-            {errors.interestRate}
-          </p>
+          {errors.interestRate && (
+            <p className={styles["mortgageCalculator__errorText"]}>
+              {errors.interestRate}
+            </p>
+          )}
         </div>
       </div>
 
-      <fieldset className={styles["mortageCalculator__fieldset"]}>
-        <legend className={styles["mortageCalculator__legend"]}>
-          Mortage Type
+      <fieldset className={styles["mortgageCalculator__fieldset"]}>
+        <legend className={styles["mortgageCalculator__legend"]}>
+          Mortgage Type
         </legend>
         <label
-          className={`${styles["mortageCalculator__radioLabel"]} ${
-            mortage.mortageType === "repayment"
-              ? styles["mortageCalculator__radioLabelSelected"]
+          className={`${styles["mortgageCalculator__radioLabel"]} ${
+            mortgage.mortgageType === "repayment"
+              ? styles["mortgageCalculator__radioLabelSelected"]
               : ""
           }`}
         >
           <input
-            name="mortageType"
-            id="mortageType"
+            name="mortgageType"
+            id="mortgageType"
             type="radio"
             value="repayment"
-            checked={mortage.mortageType === "repayment"}
+            checked={mortgage.mortgageType === "repayment"}
             onChange={(e) => onHandleInputChange(e)}
           />
           Repayment
         </label>
 
         <label
-          className={`${styles["mortageCalculator__radioLabel"]} ${
-            mortage.mortageType === "interest"
-              ? styles["mortageCalculator__radioLabelSelected"]
+          className={`${styles["mortgageCalculator__radioLabel"]} ${
+            mortgage.mortgageType === "interest"
+              ? styles["mortgageCalculator__radioLabelSelected"]
               : ""
           } `}
         >
           <input
-            name="mortageType"
-            id="mortageType"
+            name="mortgageType"
+            id="mortgageType"
             type="radio"
             value="interest"
-            checked={mortage.mortageType === "interest"}
+            checked={mortgage.mortgageType === "interest"}
             onChange={(e) => onHandleInputChange(e)}
           />
           Interest Only
         </label>
-        <p className={styles["mortageCalculator__errorText"]}>
-          {errors.mortageType}
-        </p>
+        {errors.mortgageType && (
+          <p className={styles["mortgageCalculator__errorText"]}>
+            {errors.mortgageType}
+          </p>
+        )}
       </fieldset>
 
-      <button className={styles["mortageCalculator__submit"]} type="submit">
+      <button className={styles["mortgageCalculator__submit"]} type="submit">
         <img src={calcImg} alt="calculator icon" />
         Calculate Repayments
       </button>

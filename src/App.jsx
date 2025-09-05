@@ -1,23 +1,23 @@
 import "./App.css";
-import MortageForm from "./components/MortageForm/MortageForm.jsx";
+import MortgageForm from "./components/MortgageForm/MortgageForm.jsx";
 import Results from "./components/Results/Results.jsx";
 import { useState } from "react";
 
 function App() {
-  const [mortage, setMortage] = useState({
+  const [mortgage, setMortgage] = useState({
     amount: "",
     term: "",
     interestRate: "",
-    mortageType: "",
+    mortgageType: "",
   });
 
   const [result, setResult] = useState(null);
 
   return (
     <main>
-      <MortageForm
-        mortage={mortage}
-        setMortage={setMortage}
+      <MortgageForm
+        mortgage={mortgage}
+        setMortgage={setMortgage}
         setResult={setResult}
       />
       <Results result={result} />

@@ -1,4 +1,4 @@
-.mortageCalculator {
+.mortgageCalculator {
   flex: 1 0 0;
   background-color: white;
   padding: 2rem 1rem;
@@ -8,17 +8,17 @@
   gap: 1.5rem;
 }
 
-.mortageCalculator__header {
+.mortgageCalculator__header {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.mortageCalculator__title {
+.mortgageCalculator__title {
   color: hsl(202, 55%, 16%);
 }
 
-.mortageCalculator__clear {
+.mortgageCalculator__clear {
   font-size: 1rem;
   color: hsl(200, 24%, 40%);
   text-decoration: underline;
@@ -28,30 +28,30 @@
   cursor: pointer;
 }
 
-.mortageCalculator__gridContainer {
+.mortgageCalculator__gridContainer {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 
-.mortageCalculator__field {
+.mortgageCalculator__field {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.mortageCalculator__fieldset {
+.mortgageCalculator__fieldset {
   border: none;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.mortageCalculator__legend {
+.mortgageCalculator__legend {
   margin-bottom: 0.5rem;
 }
 
-.mortageCalculator__inputContainer {
+.mortgageCalculator__inputContainer {
   display: flex;
   border: solid;
   border-color: hsl(200, 24%, 40%);
@@ -59,7 +59,7 @@
   border-radius: 0.5rem;
   overflow: hidden;
 }
-.mortageCalculator__inputContainer p {
+.mortgageCalculator__inputContainer p {
   font-size: 1.2rem;
   font-weight: 600;
   flex-shrink: 0;
@@ -69,32 +69,33 @@
   justify-content: center;
   align-items: center;
 }
-.mortageCalculator__inputContainer input {
+.mortgageCalculator__inputContainer input {
   flex: 1;
   min-width: 0;
   padding: 1rem;
   font-size: 1.5rem;
   font-weight: 700;
   border: none;
+  outline: none;
 }
 
-.mortageCalculator__inputContainer--focus:focus-within {
+.mortgageCalculator__inputContainer--focus:focus-within {
   border-color: hsl(61, 70%, 52%);
 }
-.mortageCalculator__inputContainer--focus:focus-within p {
+.mortgageCalculator__inputContainer--focus:focus-within p {
   color: hsl(202, 55%, 16%);
   background-color: hsl(61, 70%, 52%);
 }
 
-.mortageCalculator__inputContainer--error {
+.mortgageCalculator__inputContainer--error {
   border-color: hsl(4, 69%, 50%);
 }
-.mortageCalculator__inputContainer--error p {
+.mortgageCalculator__inputContainer--error p {
   color: white;
   background-color: hsl(4, 69%, 50%);
 }
 
-.mortageCalculator__radioLabel {
+.mortgageCalculator__radioLabel {
   color: hsl(202, 55%, 16%);
   font-size: 1.2rem;
   font-weight: 700;
@@ -108,22 +109,22 @@
   border-radius: 0.5rem;
   cursor: pointer;
 }
-.mortageCalculator__radioLabelSelected {
+.mortgageCalculator__radioLabelSelected {
   background-color: hsla(61, 70%, 52%, 0.2);
   border-color: hsl(61, 70%, 52%);
 }
-.mortageCalculator__radioLabel input[type="radio"] {
+.mortgageCalculator__radioLabel input[type="radio"] {
   accent-color: hsl(61, 70%, 52%);
   height: 20px;
   width: 20px;
 }
 
-.mortageCalculator__errorText {
+.mortgageCalculator__errorText {
   font-weight: 500;
   color: hsl(4, 69%, 50%);
 }
 
-.mortageCalculator__submit {
+.mortgageCalculator__submit {
   background-color: hsl(61, 70%, 52%);
   font-size: 1.1rem;
   font-weight: 700;
@@ -139,27 +140,27 @@
 }
 
 @media (min-width: 48em) {
-  .mortageCalculator {
+  .mortgageCalculator {
     flex: 1;
     padding: 2rem;
   }
 
-  .mortageCalculator__header {
+  .mortgageCalculator__header {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
   }
 
-  .mortageCalculator__gridContainer {
+  .mortgageCalculator__gridContainer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .mortageCalculator__gridItem--1 {
+  .mortgageCalculator__gridItem--1 {
     grid-column-start: 1;
     grid-column-end: 3;
   }
 
-  .mortageCalculator__submit {
+  .mortgageCalculator__submit {
     width: 75%;
   }
 }
