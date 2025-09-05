@@ -2,13 +2,38 @@ import styles from "./MortageForm.module.css";
 import { useState } from "react";
 import calcImg from "../../assets/icon-calculator.svg";
 
-export default function MortageForm({ mortage, setMortage }) {
+export default function MortageForm({
+  mortage,
+  setMortage,
+  setResult,
+  result,
+}) {
   const [errors, setErrors] = useState({});
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const newErrors = handleValidity(mortage);
     setErrors(newErrors);
+
+    if (Object.keys(newErrors).length === 0) {
+      if (mortage.mortageType === "repayment") {
+        const repayments = calculateRepayments(
+          mortage.amount,
+          mortage.interestRate,
+          mortage.term
+        );
+        // console.log(repayments);
+        setResult(repayments);
+      }
+      // else {
+      //   const repayments = calculateInterestOnly(
+      //     mortage.amount,
+      //     mortage.interestRate,
+      //     mortage.term
+      //   );
+      //   setResult(repayments);
+      // }
+    }
   };
 
   const onHandleInputChange = (e) => {
@@ -53,7 +78,34 @@ export default function MortageForm({ mortage, setMortage }) {
       mortageType: "",
     });
     setErrors({});
+    setResult(null);
   };
+
+  const calculateRepayments = (amount, interestRate, term) => {
+    const principal = Number(amount);
+    const rate = Number(interestRate) / 100 / 12;
+    const totalMonths = Number(term) * 12;
+    const numerator = principal * rate * (1 + rate) ** totalMonths;
+    const denominator = (1 + rate) ** totalMonths - 1;
+
+    const monthlyRepayments = numerator / denominator;
+    const totalRepayable = monthlyRepayments * totalMonths;
+
+    return { monthlyRepayments, totalRepayable };
+  };
+
+  // const calculateInterestOnly = (amount, interestRate, term) => {
+  //   const principal = Number(amount);
+  //   const rate = Number(interestRate) / 100 / 12;
+  //   const totalMonths = Number(term) * 12;
+
+  //   const monthlyRepayments = principal * rate;
+  //   const totalRepayable = monthlyRepayments * totalMonths;
+
+  //   return { monthlyRepayments, totalRepayable };
+  // };
+
+  // console.log(calculateRepayments(300000, 5.25, 25));
 
   return (
     <form

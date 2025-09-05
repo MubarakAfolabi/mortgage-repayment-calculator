@@ -11,10 +11,17 @@ function App() {
     mortageType: "",
   });
 
+  const [result, setResult] = useState(null);
+
   return (
     <main>
-      <MortageForm mortage={mortage} setMortage={setMortage} />
-      <Results />
+      <MortageForm
+        mortage={mortage}
+        setMortage={setMortage}
+        setResult={setResult}
+        result={result}
+      />
+      <Results result={result} />
     </main>
   );
 }

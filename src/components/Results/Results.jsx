@@ -1,10 +1,9 @@
 import styles from "./Results.module.css";
 
 import emptyImg from "../../assets/illustration-empty.svg";
-import { useState } from "react";
 
-export default function Results() {
-  const [result, setResult] = useState(null);
+export default function Results({ result }) {
+  console.log(result);
 
   return (
     <section
@@ -37,7 +36,9 @@ export default function Results() {
               <p className={styles["results__label"]}>
                 Your monthly repayments
               </p>
-              <div className={styles["results__value--monthly"]}>£1,797.74</div>
+              <div className={styles["results__value--monthly"]}>
+                £{result.monthlyRepayments.toFixed(2)}
+              </div>
             </div>
 
             <hr className={styles["results__divider"]} />
@@ -46,7 +47,9 @@ export default function Results() {
               <p className={styles["results__label"]}>
                 Total you'll repay over the term
               </p>
-              <div className={styles["results__value--term"]}>£539,322.94</div>
+              <div className={styles["results__value--term"]}>
+                £{result.totalRepayable.toFixed(2)}
+              </div>
             </div>
           </div>
         </>
