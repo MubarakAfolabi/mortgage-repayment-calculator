@@ -1,9 +1,14 @@
 import styles from "./MortageForm.module.css";
+import { useState } from "react";
 import calcImg from "../../assets/icon-calculator.svg";
 
 export default function MortageForm({ mortage, setMortage }) {
+  const [errors, setErrors] = useState({});
+
   const handleSubmit = (e) => {
     e.preventDefault();
+    const newErrors = handleValidity();
+    setErrors(newErrors);
   };
 
   const onSelectMortageType = (e) => {
@@ -12,6 +17,29 @@ export default function MortageForm({ mortage, setMortage }) {
 
   const onHandleInputChange = (e) => {
     setMortage((prev) => ({ ...prev, [e.target.id]: e.target.value }));
+  };
+
+  const handleValidity = () => {
+    const errors = {};
+    const errorQuote = "This field is required";
+
+    if (!mortage.amount || mortage.amount <= 0) {
+      errors.amount = errorQuote;
+    }
+
+    if (!mortage.term || mortage.term === 0) {
+      errors.term = errorQuote;
+    }
+
+    if (!mortage.interestRate || mortage.interestRate <= 0) {
+      errors.interestRate = errorQuote;
+    }
+
+    if (!mortage.mortageType) {
+      errors.mortageType = errorQuote;
+    }
+
+    return errors;
   };
 
   const clearInputs = () => {
@@ -24,6 +52,8 @@ export default function MortageForm({ mortage, setMortage }) {
 
     console.log(mortage);
   };
+
+  console.log(errors);
 
   return (
     <form
@@ -52,7 +82,13 @@ export default function MortageForm({ mortage, setMortage }) {
         >
           <label htmlFor="amount">Mortage Amount</label>
 
-          <div className={styles["mortageCalculator__inputContainer"]}>
+          <div
+            className={`${styles["mortageCalculator__inputContainer"]} ${
+              errors.amount
+                ? styles["mortageCalculator__inputContainer--error"]
+                : ""
+            } `}
+          >
             <p>£</p>
             <input
               name="amount"
@@ -62,12 +98,21 @@ export default function MortageForm({ mortage, setMortage }) {
               onChange={(e) => onHandleInputChange(e)}
             />
           </div>
+          <p className={styles["mortageCalculator__errorText"]}>
+            {errors.amount}
+          </p>
         </div>
 
         <div className={styles["mortageCalculator__field"]}>
           <label htmlFor="term">Mortage Term</label>
 
-          <div className={styles["mortageCalculator__inputContainer"]}>
+          <div
+            className={`${styles["mortageCalculator__inputContainer"]} ${
+              errors.term
+                ? styles["mortageCalculator__inputContainer--error"]
+                : ""
+            }`}
+          >
             <input
               name="term"
               id="term"
@@ -79,12 +124,21 @@ export default function MortageForm({ mortage, setMortage }) {
             />
             <p>years</p>
           </div>
+          <p className={styles["mortageCalculator__errorText"]}>
+            {errors.term}
+          </p>
         </div>
 
         <div className={styles["mortageCalculator__field"]}>
           <label htmlFor="rate">Interest Rate</label>
 
-          <div className={styles["mortageCalculator__inputContainer"]}>
+          <div
+            className={`${styles["mortageCalculator__inputContainer"]} ${
+              errors.interestRate
+                ? styles["mortageCalculator__inputContainer--error"]
+                : ""
+            }`}
+          >
             <input
               name="nterestRate"
               id="interestRate"
@@ -96,6 +150,9 @@ export default function MortageForm({ mortage, setMortage }) {
             />
             <p>%</p>
           </div>
+          <p className={styles["mortageCalculator__errorText"]}>
+            {errors.interestRate}
+          </p>
         </div>
       </div>
 
@@ -136,9 +193,12 @@ export default function MortageForm({ mortage, setMortage }) {
           />
           Interest Only
         </label>
+        <p className={styles["mortageCalculator__errorText"]}>
+          {errors.mortageType}
+        </p>
       </fieldset>
 
-      <button className={styles["mortageCalculator__submit"]}>
+      <button className={styles["mortageCalculator__submit"]} type="submit">
         <img src={calcImg} alt="calculator icon" />
         Calculate Repayments
       </button>

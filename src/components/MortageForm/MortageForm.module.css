@@ -53,7 +53,8 @@
 .mortageCalculator__inputContainer {
   display: flex;
   border: solid;
-  border-width: 1px;
+  border-color: hsl(200, 24%, 40%);
+  border-width: 1.5px;
   border-radius: 0.5rem;
   overflow: hidden;
 }
@@ -74,6 +75,14 @@
   font-size: 1.5rem;
   font-weight: 700;
   border: none;
+}
+
+.mortageCalculator__inputContainer--error {
+  border-color: hsl(4, 69%, 50%);
+}
+.mortageCalculator__inputContainer--error p {
+  color: white;
+  background-color: hsl(4, 69%, 50%);
 }
 
 .mortageCalculator__radioLabel {
@@ -98,6 +107,11 @@
   accent-color: hsl(61, 70%, 52%);
   height: 20px;
   width: 20px;
+}
+
+.mortageCalculator__errorText {
+  font-weight: 500;
+  color: hsl(4, 69%, 50%);
 }
 
 .mortageCalculator__submit {
