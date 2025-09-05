@@ -7,35 +7,38 @@ export default function MortageForm({ mortage, setMortage }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const newErrors = handleValidity();
+    const newErrors = handleValidity(mortage);
     setErrors(newErrors);
   };
 
-  const onSelectMortageType = (e) => {
-    setMortage((prev) => ({ ...prev, mortageType: e.target.value }));
-  };
-
   const onHandleInputChange = (e) => {
-    setMortage((prev) => ({ ...prev, [e.target.id]: e.target.value }));
+    const { id, value } = e.target;
+
+    setMortage((prev) => ({ ...prev, [id]: value }));
+
+    setErrors(() => {
+      const newValues = { ...mortage, [id]: value };
+      return handleValidity(newValues);
+    });
   };
 
-  const handleValidity = () => {
+  const handleValidity = (values) => {
     const errors = {};
     const errorQuote = "This field is required";
 
-    if (!mortage.amount || mortage.amount <= 0) {
+    if (!values.amount || values.amount <= 0) {
       errors.amount = errorQuote;
     }
 
-    if (!mortage.term || mortage.term === 0) {
+    if (!values.term || values.term === 0) {
       errors.term = errorQuote;
     }
 
-    if (!mortage.interestRate || mortage.interestRate <= 0) {
+    if (!values.interestRate || values.interestRate <= 0) {
       errors.interestRate = errorQuote;
     }
 
-    if (!mortage.mortageType) {
+    if (!values.mortageType) {
       errors.mortageType = errorQuote;
     }
 
@@ -52,8 +55,6 @@ export default function MortageForm({ mortage, setMortage }) {
 
     console.log(mortage);
   };
-
-  console.log(errors);
 
   return (
     <form
@@ -86,8 +87,8 @@ export default function MortageForm({ mortage, setMortage }) {
             className={`${styles["mortageCalculator__inputContainer"]} ${
               errors.amount
                 ? styles["mortageCalculator__inputContainer--error"]
-                : ""
-            } `}
+                : styles["mortageCalculator__inputContainer--focus"]
+            }`}
           >
             <p>£</p>
             <input
@@ -110,7 +111,7 @@ export default function MortageForm({ mortage, setMortage }) {
             className={`${styles["mortageCalculator__inputContainer"]} ${
               errors.term
                 ? styles["mortageCalculator__inputContainer--error"]
-                : ""
+                : styles["mortageCalculator__inputContainer--focus"]
             }`}
           >
             <input
@@ -118,9 +119,7 @@ export default function MortageForm({ mortage, setMortage }) {
               id="term"
               type="number"
               value={mortage.term}
-              onChange={(e) => {
-                onHandleInputChange(e);
-              }}
+              onChange={(e) => onHandleInputChange(e)}
             />
             <p>years</p>
           </div>
@@ -136,7 +135,7 @@ export default function MortageForm({ mortage, setMortage }) {
             className={`${styles["mortageCalculator__inputContainer"]} ${
               errors.interestRate
                 ? styles["mortageCalculator__inputContainer--error"]
-                : ""
+                : styles["mortageCalculator__inputContainer--focus"]
             }`}
           >
             <input
@@ -144,9 +143,7 @@ export default function MortageForm({ mortage, setMortage }) {
               id="interestRate"
               type="number"
               value={mortage.interestRate}
-              onChange={(e) => {
-                onHandleInputChange(e);
-              }}
+              onChange={(e) => onHandleInputChange(e)}
             />
             <p>%</p>
           </div>
@@ -172,7 +169,7 @@ export default function MortageForm({ mortage, setMortage }) {
             id="mortageType"
             type="radio"
             value="repayment"
-            onChange={(e) => onSelectMortageType(e)}
+            onChange={(e) => onHandleInputChange(e)}
           />
           Repayment
         </label>
@@ -189,7 +186,7 @@ export default function MortageForm({ mortage, setMortage }) {
             id="mortageType"
             type="radio"
             value="interest"
-            onChange={(e) => onSelectMortageType(e)}
+            onChange={(e) => onHandleInputChange(e)}
           />
           Interest Only
         </label>
