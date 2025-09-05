@@ -22,17 +22,15 @@ export default function MortageForm({
           mortage.interestRate,
           mortage.term
         );
-        // console.log(repayments);
+        setResult(repayments);
+      } else {
+        const repayments = calculateInterestOnly(
+          mortage.amount,
+          mortage.interestRate,
+          mortage.term
+        );
         setResult(repayments);
       }
-      // else {
-      //   const repayments = calculateInterestOnly(
-      //     mortage.amount,
-      //     mortage.interestRate,
-      //     mortage.term
-      //   );
-      //   setResult(repayments);
-      // }
     }
   };
 
@@ -94,16 +92,16 @@ export default function MortageForm({
     return { monthlyRepayments, totalRepayable };
   };
 
-  // const calculateInterestOnly = (amount, interestRate, term) => {
-  //   const principal = Number(amount);
-  //   const rate = Number(interestRate) / 100 / 12;
-  //   const totalMonths = Number(term) * 12;
+  const calculateInterestOnly = (amount, interestRate, term) => {
+    const principal = Number(amount);
+    const rate = Number(interestRate) / 100 / 12;
+    const totalMonths = Number(term) * 12;
 
-  //   const monthlyRepayments = principal * rate;
-  //   const totalRepayable = monthlyRepayments * totalMonths;
+    const monthlyRepayments = principal * rate;
+    const totalRepayable = monthlyRepayments * totalMonths;
 
-  //   return { monthlyRepayments, totalRepayable };
-  // };
+    return { monthlyRepayments, totalRepayable };
+  };
 
   // console.log(calculateRepayments(300000, 5.25, 25));
 
