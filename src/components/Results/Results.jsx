@@ -4,7 +4,7 @@ import emptyImg from "../../assets/illustration-empty.svg";
 import { useState } from "react";
 
 export default function Results() {
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState(1);
 
   return (
     <section

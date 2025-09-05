@@ -8,12 +8,10 @@ export default function MortageForm({ mortage, setMortage }) {
 
   const onSelectMortageType = (e) => {
     setMortage((prev) => ({ ...prev, mortageType: e.target.value }));
-    console.log(mortage);
   };
 
   const onHandleInputChange = (e) => {
     setMortage((prev) => ({ ...prev, [e.target.id]: e.target.value }));
-    console.log(mortage);
   };
 
   return (
@@ -35,52 +33,56 @@ export default function MortageForm({ mortage, setMortage }) {
         </button>
       </header>
 
-      <div className={styles["mortageCalculator__field"]}>
-        <label htmlFor="amount">Mortage Amount</label>
+      <div className={styles["mortageCalculator__gridContainer"]}>
+        <div
+          className={`${styles["mortageCalculator__field"]} ${styles["mortageCalculator__gridItem--1"]}`}
+        >
+          <label htmlFor="amount">Mortage Amount</label>
 
-        <div className={styles["mortageCalculator__inputContainer"]}>
-          <p>£</p>
-          <input
-            name="amount"
-            id="amount"
-            type="number"
-            value={mortage.amount}
-            onChange={(e) => onHandleInputChange(e)}
-          />
+          <div className={styles["mortageCalculator__inputContainer"]}>
+            <p>£</p>
+            <input
+              name="amount"
+              id="amount"
+              type="number"
+              value={mortage.amount}
+              onChange={(e) => onHandleInputChange(e)}
+            />
+          </div>
         </div>
-      </div>
 
-      <div className={styles["mortageCalculator__field"]}>
-        <label htmlFor="term">Mortage Term</label>
+        <div className={styles["mortageCalculator__field"]}>
+          <label htmlFor="term">Mortage Term</label>
 
-        <div className={styles["mortageCalculator__inputContainer"]}>
-          <input
-            name="term"
-            id="term"
-            type="number"
-            value={mortage.term}
-            onChange={(e) => {
-              onHandleInputChange(e);
-            }}
-          />
-          <p>years</p>
+          <div className={styles["mortageCalculator__inputContainer"]}>
+            <input
+              name="term"
+              id="term"
+              type="number"
+              value={mortage.term}
+              onChange={(e) => {
+                onHandleInputChange(e);
+              }}
+            />
+            <p>years</p>
+          </div>
         </div>
-      </div>
 
-      <div className={styles["mortageCalculator__field"]}>
-        <label htmlFor="rate">Interest Rate</label>
+        <div className={styles["mortageCalculator__field"]}>
+          <label htmlFor="rate">Interest Rate</label>
 
-        <div className={styles["mortageCalculator__inputContainer"]}>
-          <input
-            name="nterestRate"
-            id="interestRate"
-            type="number"
-            value={mortage.interestRate}
-            onChange={(e) => {
-              onHandleInputChange(e);
-            }}
-          />
-          <p>%</p>
+          <div className={styles["mortageCalculator__inputContainer"]}>
+            <input
+              name="nterestRate"
+              id="interestRate"
+              type="number"
+              value={mortage.interestRate}
+              onChange={(e) => {
+                onHandleInputChange(e);
+              }}
+            />
+            <p>%</p>
+          </div>
         </div>
       </div>
 

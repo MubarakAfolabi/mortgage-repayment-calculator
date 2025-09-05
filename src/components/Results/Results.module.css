@@ -1,4 +1,5 @@
 .results {
+  flex: 1 0 0;
   color: white;
   background-color: hsl(202, 55%, 16%);
   display: flex;

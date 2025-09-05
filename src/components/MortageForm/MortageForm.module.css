@@ -1,4 +1,5 @@
 .mortageCalculator {
+  flex: 1 0 0;
   background-color: white;
   padding: 2rem 1rem;
   color: hsl(200, 24%, 40%);
@@ -25,6 +26,11 @@
   border: none;
   background-color: transparent;
   cursor: pointer;
+}
+
+.mortageCalculator__gridContainer {
+  display: grid;
+  gap: 1.5rem;
 }
 
 .mortageCalculator__field {
@@ -113,5 +119,23 @@
   .mortageCalculator {
     flex: 1;
     padding: 2rem;
+  }
+
+  .mortageCalculator__header {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .mortageCalculator__gridContainer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mortageCalculator__gridItem--1 {
+    grid-column-start: 1;
+    grid-column-end: 3;
+  }
+
+  .mortageCalculator__submit {
+    width: 75%;
   }
 }
