@@ -14,6 +14,17 @@ export default function MortageForm({ mortage, setMortage }) {
     setMortage((prev) => ({ ...prev, [e.target.id]: e.target.value }));
   };
 
+  const clearInputs = () => {
+    setMortage({
+      amount: "",
+      term: "",
+      interestRate: "",
+      mortageType: "",
+    });
+
+    console.log(mortage);
+  };
+
   return (
     <form
       className={styles.mortageCalculator}
@@ -24,13 +35,15 @@ export default function MortageForm({ mortage, setMortage }) {
         <h1 className={styles["mortageCalculator__title"]}>
           Mortage Calculator
         </h1>
-        <button
+        <div
           className={styles["mortageCalculator__clear"]}
-          type="button"
-          aria-label="clear all buttons"
+          role="button"
+          tabIndex={0}
+          aria-label="clear all inputs"
+          onClick={clearInputs}
         >
           Clear All
-        </button>
+        </div>
       </header>
 
       <div className={styles["mortageCalculator__gridContainer"]}>
