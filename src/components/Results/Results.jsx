@@ -3,8 +3,6 @@ import styles from "./Results.module.css";
 import emptyImg from "../../assets/illustration-empty.svg";
 
 export default function Results({ result }) {
-  console.log(result);
-
   return (
     <section
       className={`${styles.results} ${
@@ -37,7 +35,7 @@ export default function Results({ result }) {
                 Your monthly repayments
               </p>
               <div className={styles["results__value--monthly"]}>
-                £{result.monthlyRepayments.toFixed(2)}
+                £{Number(result.monthlyRepayments.toFixed(2)).toLocaleString()}
               </div>
             </div>
 
@@ -48,7 +46,7 @@ export default function Results({ result }) {
                 Total you'll repay over the term
               </p>
               <div className={styles["results__value--term"]}>
-                £{result.totalRepayable.toFixed(2)}
+                £{Number(result.totalRepayable.toFixed(2)).toLocaleString()}
               </div>
             </div>
           </div>

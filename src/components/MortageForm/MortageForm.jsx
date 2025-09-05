@@ -2,13 +2,14 @@ import styles from "./MortageForm.module.css";
 import { useState } from "react";
 import calcImg from "../../assets/icon-calculator.svg";
 
-export default function MortageForm({
-  mortage,
-  setMortage,
-  setResult,
-  result,
-}) {
+export default function MortageForm({ mortage, setMortage, setResult }) {
   const [errors, setErrors] = useState({});
+
+  const handleKeyDown = (e, func) => {
+    if (e.key === "Enter" || e.key === " ") {
+      func();
+    }
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -121,6 +122,7 @@ export default function MortageForm({
           tabIndex={0}
           aria-label="clear all inputs"
           onClick={clearInputs}
+          onKeyDown={(e) => handleKeyDown(e, clearInputs)}
         >
           Clear All
         </div>
@@ -144,7 +146,7 @@ export default function MortageForm({
               name="amount"
               id="amount"
               type="number"
-              value={mortage.amount}
+              value={mortage.amount.toLocaleString()}
               onChange={(e) => onHandleInputChange(e)}
             />
           </div>

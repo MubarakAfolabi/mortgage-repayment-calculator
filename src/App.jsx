@@ -19,7 +19,6 @@ function App() {
         mortage={mortage}
         setMortage={setMortage}
         setResult={setResult}
-        result={result}
       />
       <Results result={result} />
     </main>
