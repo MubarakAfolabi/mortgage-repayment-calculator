@@ -30,7 +30,7 @@ export default function MortageForm({ mortage, setMortage }) {
       errors.amount = errorQuote;
     }
 
-    if (!values.term || values.term === 0) {
+    if (!values.term || values.term <= 0) {
       errors.term = errorQuote;
     }
 
@@ -52,8 +52,7 @@ export default function MortageForm({ mortage, setMortage }) {
       interestRate: "",
       mortageType: "",
     });
-
-    console.log(mortage);
+    setErrors({});
   };
 
   return (
@@ -169,6 +168,7 @@ export default function MortageForm({ mortage, setMortage }) {
             id="mortageType"
             type="radio"
             value="repayment"
+            checked={mortage.mortageType === "repayment"}
             onChange={(e) => onHandleInputChange(e)}
           />
           Repayment
@@ -186,6 +186,7 @@ export default function MortageForm({ mortage, setMortage }) {
             id="mortageType"
             type="radio"
             value="interest"
+            checked={mortage.mortageType === "interest"}
             onChange={(e) => onHandleInputChange(e)}
           />
           Interest Only
